@@ -8,7 +8,7 @@
 
 ```bash
 # 1) 安装 swangate 工具
-curl -fsSL https://raw.githubusercontent.com/alphajc/swangate/main/get.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/solstyx/swangate/main/get.sh | sudo bash
 
 # 2) 配置 VPN（终端会提示输入域名；邮箱可回车跳过）
 sudo swangate install
@@ -21,7 +21,7 @@ sudo swangate install
 ```bash
 sudo swangate install --domain vpn.example.com --email admin@example.com
 # 或
-curl -fsSL https://raw.githubusercontent.com/alphajc/swangate/main/get.sh | sudo bash -s -- install --domain vpn.example.com --email admin@example.com
+curl -fsSL https://raw.githubusercontent.com/solstyx/swangate/main/get.sh | sudo bash -s -- install --domain vpn.example.com --email admin@example.com
 ```
 
 安装前确认：
@@ -52,10 +52,10 @@ sudo swangate status
 
 ```bash
 # 旧版本没有 update 子命令时，用 get.sh 安装新工具并立刻 update
-curl -fsSL https://raw.githubusercontent.com/alphajc/swangate/main/get.sh | sudo bash -s -- update
+curl -fsSL https://raw.githubusercontent.com/solstyx/swangate/main/get.sh | sudo bash -s -- update
 
 # 同时重签所有未吊销客户端的 .mobileconfig / .p12
-curl -fsSL https://raw.githubusercontent.com/alphajc/swangate/main/get.sh | sudo bash -s -- update --reissue-clients
+curl -fsSL https://raw.githubusercontent.com/solstyx/swangate/main/get.sh | sudo bash -s -- update --reissue-clients
 ```
 
 `update` 默认不跑 certbot（沿用现有 Let's Encrypt 证书），也不自动重签客户端；需要新描述文件时加 `--reissue-clients`，或对单个客户端执行 `swangate issue --force <名字>`。
@@ -162,7 +162,7 @@ Let's Encrypt 会顺着域名的 AAAA 记录访问 80/tcp。域名如果同时�
 能连上但上不了网，在服务器上执行 `sudo tcpdump -n -i any ip6 proto 50` 却看不到 ESP，或者 `Raw ESP` 显示 `no` 时，用新版本重新应用一次配置。它会再探测一遍内核，必要时编译新版 StrongSwan：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/alphajc/swangate/main/get.sh | sudo bash -s -- update
+curl -fsSL https://raw.githubusercontent.com/solstyx/swangate/main/get.sh | sudo bash -s -- update
 ```
 
 安装时显式传过 `--dataplane libipsec` 的话，`update` 会照旧使用 `libipsec`；想让它重新探测，执行 `sudo swangate install --dataplane auto --skip-certbot`（加上原来的参数）。
@@ -203,7 +203,7 @@ sudo swangate revoke alice
 ## 从源码运行
 
 ```bash
-git clone https://github.com/alphajc/swangate.git
+git clone https://github.com/solstyx/swangate.git
 cd swangate
 sudo ./swangate install
 ```

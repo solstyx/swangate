@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Download and install the swangate command, then run the given subcommand.
-#   curl -fsSL https://raw.githubusercontent.com/alphajc/swangate/main/get.sh | sudo bash -s -- install --domain ...
+#   curl -fsSL https://raw.githubusercontent.com/solstyx/swangate/main/get.sh | sudo bash -s -- install --domain ...
 set -euo pipefail
 
-IKEV2_REPO="${IKEV2_REPO:-alphajc/swangate}"
+IKEV2_REPO="${IKEV2_REPO:-solstyx/swangate}"
 IKEV2_REF="${IKEV2_REF:-main}"
 IKEV2_TARBALL_URL="${IKEV2_TARBALL_URL:-https://codeload.github.com/${IKEV2_REPO}/tar.gz/${IKEV2_REF}}"
 IKEV2_PREFIX="${IKEV2_PREFIX:-/usr/local/lib/swangate}"

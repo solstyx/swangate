@@ -9,7 +9,7 @@ fi
 
 IKEV2_PREFIX="${IKEV2_PREFIX:-/usr/local/lib/swangate}"
 IKEV2_BIN="${IKEV2_BIN:-/usr/local/bin/swangate}"
-IKEV2_REPO="${IKEV2_REPO:-alphajc/swangate}"
+IKEV2_REPO="${IKEV2_REPO:-solstyx/swangate}"
 IKEV2_REF="${IKEV2_REF:-main}"
 IKEV2_TARBALL_URL="${IKEV2_TARBALL_URL:-}"
 RENEW_HOOK="${LETSENCRYPT_DIR}/renewal-hooks/deploy/ikev2-vpn"
@@ -130,7 +130,7 @@ Download the latest swangate release, replace /usr/local/lib/swangate,
 and re-apply the VPN configuration saved by the last install.
 
 On a host that still runs an older swangate without this command:
-  curl -fsSL https://raw.githubusercontent.com/alphajc/swangate/main/get.sh | sudo bash -s -- update
+  curl -fsSL https://raw.githubusercontent.com/solstyx/swangate/main/get.sh | sudo bash -s -- update
 
 Options:
   --ref REF            Git ref to download (default: main, or IKEV2_REF)
